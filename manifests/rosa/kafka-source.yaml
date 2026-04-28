@@ -1,0 +1,29 @@
+apiVersion: platform.confluent.io/v1beta1
+kind: KRaftController
+metadata:
+  name: kraftcontroller
+spec:
+  replicas: 3
+  image:
+    application: confluentinc/cp-server:8.2.0
+    init: confluentinc/confluent-init-container:3.2.1
+  dataVolumeCapacity: 5Gi
+  storageClass:
+    name: gp3-csi
+---
+apiVersion: platform.confluent.io/v1beta1
+kind: Kafka
+metadata:
+  name: kafka
+spec:
+  replicas: 3
+  image:
+    application: confluentinc/cp-server:8.2.0
+    init: confluentinc/confluent-init-container:3.2.1
+  dataVolumeCapacity: 10Gi
+  storageClass:
+    name: gp3-csi
+  dependencies:
+    kRaftController:
+      clusterRef:
+        name: kraftcontroller
